@@ -1,0 +1,5 @@
+{
+  "name": "BNI 目標計算器",
+  "description": "幫助 BNI 會員計算達成業務目標所需的引薦單數量及一對一頻率。",
+  "requestFramePermissions": []
+}
