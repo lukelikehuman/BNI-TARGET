@@ -30,12 +30,6 @@ export default function App() {
     };
   }, [revenueGoal, avgDealAmount, closingRate, weeksInTerm]);
 
-  const inspirationalImages = [
-    { url: 'https://picsum.photos/seed/success/800/600', caption: '堅持目標，終將達成' },
-    { url: 'https://picsum.photos/seed/teamwork/800/600', caption: '團隊合作，創造共贏' },
-    { url: 'https://picsum.photos/seed/handshake/800/600', caption: '誠信引薦，連結商機' },
-  ];
-
   return (
     <div className="min-h-screen bg-stone-50 font-sans text-stone-900 pb-20">
       {/* Header */}
@@ -112,32 +106,6 @@ export default function App() {
                 </div>
               </div>
             </motion.div>
-
-            {/* Inspirational Photos */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-bold text-stone-400 uppercase tracking-widest px-2">鼓舞人心的時刻</h3>
-              <div className="grid grid-cols-1 gap-4">
-                {inspirationalImages.map((img, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.2 + idx * 0.1 }}
-                    className="relative group overflow-hidden rounded-2xl aspect-[4/3] shadow-sm border border-stone-200"
-                  >
-                    <img
-                      src={img.url}
-                      alt={img.caption}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
-                      <p className="text-white text-sm font-medium">{img.caption}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
           </section>
 
           {/* Results Section */}
@@ -157,51 +125,51 @@ export default function App() {
               </div>
 
               <div className="p-6 space-y-8">
-                {/* Step 1 */}
+                {/* Step 1: Revenue Goal */}
                 <div className="flex items-start gap-4">
-                  <div className="bg-[#CF142B]/10 p-3 rounded-xl shrink-0">
-                    <ArrowRight className="w-6 h-6 text-[#CF142B]" />
+                  <div className="bg-emerald-50 p-3 rounded-xl shrink-0">
+                    <ArrowRight className="w-6 h-6 text-emerald-600" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm text-stone-500 font-medium uppercase tracking-wide mb-1">成交引薦單需求</p>
+                    <p className="text-sm text-stone-500 font-medium uppercase tracking-wide mb-1">業務目標</p>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-bold text-stone-900">{results.closedReferralsNeeded}</span>
-                      <span className="text-stone-500">張成交單</span>
+                      <span className="text-3xl font-bold text-stone-900">${revenueGoal.toLocaleString()}</span>
                     </div>
-                    <p className="text-xs text-stone-400 mt-1">計算方式：業務目標 / 平均金額</p>
+                    <p className="text-sm text-stone-600 mt-1">成交引薦單需求：<span className="font-bold text-emerald-600">{results.closedReferralsNeeded}</span> 張</p>
                   </div>
                 </div>
 
-                {/* Step 2 */}
+                {/* Step 2: Referral Goal */}
                 <div className="flex items-start gap-4">
                   <div className="bg-blue-50 p-3 rounded-xl shrink-0">
                     <Users className="w-6 h-6 text-blue-600" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm text-stone-500 font-medium uppercase tracking-wide mb-1">本會期需要引薦單總數</p>
+                    <p className="text-sm text-stone-500 font-medium uppercase tracking-wide mb-1">引薦單需求量</p>
                     <div className="flex items-baseline gap-2">
                       <span className="text-3xl font-bold text-blue-600">{results.totalReferralsNeeded}</span>
-                      <span className="text-stone-500">張引薦單</span>
+                      <span className="text-stone-500">張</span>
                     </div>
-                    <p className="text-xs text-stone-400 mt-1">考慮成交率 {closingRate}% 的浮動數據</p>
+                    <p className="text-sm text-stone-600 mt-1">考慮成交率 {closingRate}% 的浮動數據</p>
                   </div>
                 </div>
 
-                {/* Step 3 */}
+                {/* Step 3: 1-2-1 Goal */}
                 <div className="bg-stone-50 rounded-2xl p-6 border border-stone-100">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-1">
-                      <p className="text-xs font-bold text-stone-400 uppercase tracking-tighter flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> 本會期 1-2-1 總次數
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-xs font-bold text-stone-400 uppercase tracking-tighter flex items-center gap-1 mb-2">
+                        <Calendar className="w-3 h-3" /> 本會期 1-2-1 總需求
                       </p>
                       <div className="flex items-baseline gap-2">
                         <span className="text-4xl font-black text-[#CF142B]">{results.totalOneToOnesNeeded}</span>
-                        <span className="text-sm font-bold text-stone-500">次</span>
+                        <span className="text-sm font-bold text-stone-500">次 / 會期</span>
                       </div>
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-xs font-bold text-stone-400 uppercase tracking-tighter flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> 每週建議 1-2-1 次數
+
+                    <div className="pt-4 border-t border-stone-200">
+                      <p className="text-xs font-bold text-stone-400 uppercase tracking-tighter flex items-center gap-1 mb-2">
+                        <Calendar className="w-3 h-3" /> 每週建議行動量
                       </p>
                       <div className="flex items-baseline gap-2">
                         <span className="text-4xl font-black text-[#CF142B]">{results.weeklyOneToOnes}</span>
@@ -210,25 +178,8 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-
-                <div className="pt-4 border-t border-stone-100">
-                  <p className="text-center text-[#CF142B] font-bold italic text-lg">
-                    「檢視所有數字是否合理、可達成」
-                  </p>
-                </div>
               </div>
             </motion.div>
-
-            {/* Footer / Branding */}
-            <div className="flex justify-between items-center opacity-50 grayscale hover:grayscale-0 transition-all duration-500 px-2">
-              <div className="flex items-center gap-2">
-                <span className="font-black text-xl tracking-tighter">BNI</span>
-                <span className="font-light text-xl tracking-widest">BEYOND</span>
-              </div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-right">
-                Givers Gain®<br />Changing the Way the World Does Business®
-              </div>
-            </div>
           </section>
         </div>
       </main>
